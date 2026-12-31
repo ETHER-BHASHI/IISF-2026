@@ -1,0 +1,6 @@
+{
+  "name": "LayerLlama — IISF 2026 Pitch Deck",
+  "description": "Interactive pitch deck, review port, and application summary for LayerLlama applying to the IISF 2026 Space & Robotics Track (DST, NITI Aayog-AIM, BIRAC).",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
