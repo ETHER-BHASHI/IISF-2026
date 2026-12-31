@@ -75,7 +75,7 @@ export function SlideFrame({
           </div>
           <div className="font-mono tabular-nums whitespace-nowrap shrink-0 ml-4">
             <span className={isDark ? 'text-white/90' : 'text-teal-ink'}>{meta.number}</span>
-            <span> / 10</span>
+            <span> / {SLIDE_META.length}</span>
           </div>
         </div>
       )}

@@ -1,6 +1,15 @@
-import type { AgencyTrack, ChecklistItem, JuryQuestion, SlideMeta, TrlStage } from '../types/deck';
+import type { AgencyTrack, ChecklistItem, JuryQuestion, ReelItem, SlideMeta, TrlStage } from '../types/deck';
 
 export const LOGO_PATH = '/assets/aistudio/Gemini_Generated_Image_990dd42f61a8b59c_057a173a.png';
+
+export const MEDIA_ASSETS = {
+  roboticArm: '/src/assets/images/robotic_arm_hero_1798704578700.jpg',
+  reprapPrinter: '/src/assets/images/reprap_printer_studio_1798704580915.jpg',
+  makerKitFlatlay: '/src/assets/images/maker_kit_flatlay_1798704580551.jpg',
+  reelTimelapse: '/src/assets/images/reel_timelapse_print_1798704580072.jpg',
+  reelArmDemo: '/src/assets/images/reel_arm_demo_1798704580291.jpg',
+  workshopLab: '/src/assets/images/learning_workshop_lab_1798704582599.jpg',
+};
 
 export const EVENT_INFO = {
   festival: 'India International Science Festival (IISF) 2026',
@@ -20,22 +29,73 @@ export const APPLICANT = {
   phone: '+91 85958-19152',
   email: 'bhashiatwork@gmail.com',
   venture: 'LayerLlama',
+  instagramHandle: '@layerllama',
+  instagramUrl: 'https://www.instagram.com/layerllama/',
+  activeLearners: '1.7k+ active users',
   incorporationStatus: 'Pre-incorporation',
   background:
-    'Engineer and IGDTUW alumna (Delhi) working across 3D printing, digital fabrication workflows, software engineering, and robotics — with prior institutional research engagement linked with CSIR.',
+    'Engineer and IGDTUW alumna (Delhi) building LayerLlama — a 3D printing learning platform (1.7k+ active users) and open robotics hardware initiative across digital fabrication, software, and prior CSIR-linked research.',
 };
+
+export const DEFAULT_REELS: ReelItem[] = [
+  {
+    id: 'reel-1',
+    rankLabel: 'Top Visited',
+    title: 'Layer-by-Layer Robotic Gear Printing',
+    metricLabel: 'Reel 01 · Print Timelapse',
+    views: '',
+    likes: '',
+    url: 'https://www.instagram.com/layerllama/',
+    imageUrl: MEDIA_ASSETS.reelTimelapse,
+    caption: 'FDM tolerance, nozzle flow & strength guide for makers.',
+  },
+  {
+    id: 'reel-2',
+    rankLabel: 'Most Liked',
+    title: 'Calibrating a 3D-Printed Robotic Arm',
+    metricLabel: 'Reel 02 · Hands-On Build',
+    views: '',
+    likes: '',
+    url: 'https://www.instagram.com/layerllama/',
+    imageUrl: MEDIA_ASSETS.reelArmDemo,
+    caption: 'Step-by-step servo tuning & multimeter check in the lab.',
+  },
+  {
+    id: 'reel-3',
+    rankLabel: 'Top Saved',
+    title: 'RepRap DIY Printer Frame & Brackets',
+    metricLabel: 'Reel 03 · Self-Replication',
+    views: '',
+    likes: '',
+    url: 'https://www.instagram.com/layerllama/',
+    imageUrl: MEDIA_ASSETS.reprapPrinter,
+    caption: 'Printing spare structural joints using local extrusions.',
+  },
+  {
+    id: 'reel-4',
+    rankLabel: 'Community Pick',
+    title: 'Modular Gripper & Calibration Test',
+    metricLabel: 'Reel 04 · End-Effector',
+    views: '',
+    likes: '',
+    url: 'https://www.instagram.com/layerllama/',
+    imageUrl: MEDIA_ASSETS.roboticArm,
+    caption: 'Teaching kinematics with printable trusses & X/Z cube.',
+  },
+];
 
 export const SLIDE_META: SlideMeta[] = [
   { index: 0, number: '01', shortTitle: 'Cover', section: 'Introduction' },
   { index: 1, number: '02', shortTitle: 'The Problem', section: 'Challenge' },
   { index: 2, number: '03', shortTitle: 'Vision & AIM', section: 'Mission' },
-  { index: 3, number: '04', shortTitle: 'Ecosystem', section: 'Solution' },
-  { index: 4, number: '05', shortTitle: 'Architecture', section: 'Hardware' },
-  { index: 5, number: '06', shortTitle: 'Review Port', section: 'Verification' },
-  { index: 6, number: '07', shortTitle: 'Maker Kits', section: 'Offering' },
-  { index: 7, number: '08', shortTitle: 'IISF Alignment', section: 'Impact' },
-  { index: 8, number: '09', shortTitle: 'TRL & Roadmap', section: 'Execution' },
-  { index: 9, number: '10', shortTitle: 'Founder & Ask', section: 'Close' },
+  { index: 3, number: '04', shortTitle: 'Top Reels & Reach', section: 'Learning Platform' },
+  { index: 4, number: '05', shortTitle: 'Ecosystem', section: 'Solution' },
+  { index: 5, number: '06', shortTitle: 'Hardware', section: 'Real Prototypes' },
+  { index: 6, number: '07', shortTitle: 'Review Port', section: 'Verification' },
+  { index: 7, number: '08', shortTitle: 'Maker Kits', section: 'Offering' },
+  { index: 8, number: '09', shortTitle: 'IISF Alignment', section: 'Impact' },
+  { index: 9, number: '10', shortTitle: 'TRL & Roadmap', section: 'Execution' },
+  { index: 10, number: '11', shortTitle: 'Founder & Ask', section: 'Close' },
 ];
 
 export const TRL_STAGES: TrlStage[] = [

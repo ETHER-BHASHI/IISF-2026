@@ -1,4 +1,4 @@
-export type ActiveView = 'deck' | 'all' | 'review' | 'summary';
+export type ActiveView = 'deck' | 'all' | 'poster' | 'review' | 'summary';
 
 export type TrlStageId = 'trl-1-3' | 'trl-4-5' | 'trl-6' | 'trl-7-8' | 'trl-9';
 
@@ -40,9 +40,24 @@ export interface JuryQuestion {
   focus: string;
 }
 
+export interface ReelItem {
+  id: string;
+  rankLabel: string;
+  title: string;
+  metricLabel: string;
+  views: string;
+  likes: string;
+  url: string;
+  imageUrl: string;
+  caption: string;
+}
+
 export interface DeckConfig {
   trlStage: TrlStageId;
   agencyTrack: AgencyTrackId;
   reviewPortUrl: string;
   customTagline: string;
+  instagramHandle: string;
+  activeUsersLabel: string;
+  topReels: ReelItem[];
 }

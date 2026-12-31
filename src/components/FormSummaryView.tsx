@@ -22,11 +22,11 @@ export function FormSummaryView({ config, onPrintPdf }: FormSummaryViewProps) {
   const activeTrl = TRL_STAGES.find((t) => t.id === config.trlStage) ?? TRL_STAGES[1];
   const activeAgency = AGENCY_TRACKS.find((a) => a.id === config.agencyTrack) ?? AGENCY_TRACKS[0];
 
-  const shortPitchSummary = `LayerLlama is an open-source robotics and digital fabrication initiative building modular 3D-printed robotic arms, a RepRap-inspired self-replicating DIY 3D printer, and the LayerLlama Review Port documentation hub for Indian students, makerspaces, and Atal Tinkering Labs (ATLs). Our vision is to shift labs away from costly imported black-box kits toward affordable, locally repairable hardware kits where one DIY printer can manufacture spare parts and robotic arm assemblies on-site. At IISF 2026 (Space & Robotics Track), we are showcasing our robotic arm concept, RepRap kit architecture, and Review Port verification workflow to seek AIM/DST incubation guidance and institutional pilot partners.`;
+  const shortPitchSummary = `LayerLlama (${config.instagramHandle}) is a hands-on 3D printing learning platform and open-source robotics initiative with ${config.activeUsersLabel}. We are building modular 3D-printed robotic arms, a RepRap-inspired self-replicating DIY 3D printer, and the LayerLlama Review Port documentation hub for Indian students, makerspaces, and Atal Tinkering Labs (ATLs). Our vision is to shift labs away from costly imported black-box kits toward affordable, locally repairable hardware kits where one DIY printer can manufacture spare parts and robotic arm assemblies on-site. At IISF 2026 (Space & Robotics Track), we are showcasing our robotic arm concept, RepRap kit architecture, learning reels, and Review Port verification workflow to seek AIM/DST incubation guidance and institutional pilot partners.`;
 
-  const visionAndAimText = `Vision: Put a self-replicating fabrication bench and a buildable robotic arm into the hands of every Indian student, lab, and maker.\n\nNITI Aayog – AIM Alignment: LayerLlama aims to provide modular Maker Kits directly to Atal Tinkering Labs (ATLs), engineering colleges, and community makerspaces — combining Explorer Arm Kits (3D-printed multi-DOF arms with open controllers and swappable toolheads), RepRap Builder Kits (locally sourceable DIY 3D printers that print their own spares), and structured Review Port build guides so educators can run repeatable, repair-capable robotics programs.`;
+  const visionAndAimText = `Vision: Put a self-replicating fabrication bench, a buildable robotic arm, and a clear learning platform into the hands of every Indian student, lab, and maker.\n\nCommunity Proof: Growing learning community on Instagram (${config.instagramHandle}) with ${config.activeUsersLabel} learning 3D printing tolerances, CAD basics, troubleshooting, and DIY robotics through visual reels.\n\nNITI Aayog – AIM Alignment: LayerLlama aims to provide modular Maker Kits directly to Atal Tinkering Labs (ATLs), engineering colleges, and community makerspaces — combining Explorer Arm Kits (3D-printed multi-DOF arms with open controllers and swappable toolheads), RepRap Builder Kits (locally sourceable DIY 3D printers that print their own spares), and structured Review Port build guides so educators can run repeatable, repair-capable robotics programs.`;
 
-  const reviewPortDescription = `Alongside our hardware concepts, LayerLlama brings its Review Port — a structured inspection and review companion containing CAD/STL revision logs, print tolerance and calibration records, low-voltage wiring & thermal safety checklists, modular Bill of Materials (BOM) details, and jury/mentor feedback intake for iterative hardware improvements.${
+  const reviewPortDescription = `Alongside our hardware concepts and ${config.instagramHandle} learning reels, LayerLlama brings its Review Port — a structured inspection and review companion containing CAD/STL revision logs, print tolerance and calibration records, low-voltage wiring & thermal safety checklists, modular Bill of Materials (BOM) details, and jury/mentor feedback intake for iterative hardware improvements.${
     config.reviewPortUrl ? `\nLive Review Port URL: ${config.reviewPortUrl}` : ''
   }`;
 
@@ -35,6 +35,11 @@ export function FormSummaryView({ config, onPrintPdf }: FormSummaryViewProps) {
     { id: 'phone', label: 'Phone Number', value: APPLICANT.phone },
     { id: 'email', label: 'Email Address', value: APPLICANT.email },
     { id: 'venture', label: 'Venture / Startup Name', value: APPLICANT.venture },
+    {
+      id: 'instagram',
+      label: 'Instagram & Learning Community Credentials',
+      value: `${config.instagramHandle} (${APPLICANT.instagramUrl}) · ${config.activeUsersLabel}`,
+    },
     {
       id: 'dpiit',
       label: 'Incorporation / DPIIT Recognition Field',
@@ -45,7 +50,7 @@ export function FormSummaryView({ config, onPrintPdf }: FormSummaryViewProps) {
     {
       id: 'trl',
       label: 'Venture Stage / TRL',
-      hint: 'Change this anytime in Slide 09 or Review Port tab',
+      hint: 'Change this anytime in Slide 10 or Review Port tab',
       value: `${activeTrl.stageLabel}: ${activeTrl.name} (${activeTrl.range})`,
     },
     {

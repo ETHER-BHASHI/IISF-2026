@@ -1,12 +1,13 @@
 import { useCallback, useEffect, useState } from 'react';
 import { ChevronLeft, ChevronRight, Maximize2, Minimize2, Printer } from 'lucide-react';
 import { FormSummaryView } from './components/FormSummaryView';
+import { PosterView } from './components/PosterView';
 import { ReviewPortView } from './components/ReviewPortView';
 import { DeckSlide } from './components/Slides';
-import { EVENT_INFO, SLIDE_META } from './data/deckData';
+import { APPLICANT, DEFAULT_REELS, EVENT_INFO, SLIDE_META } from './data/deckData';
 import type { ActiveView, DeckConfig, TrlStageId } from './types/deck';
 
-const CONFIG_STORAGE_KEY = 'layerllama_iisf2026_config_v1';
+const CONFIG_STORAGE_KEY = 'layerllama_iisf2026_config_v2';
 const CHECKLIST_STORAGE_KEY = 'layerllama_iisf2026_checklist_v1';
 
 const DEFAULT_CONFIG: DeckConfig = {
@@ -14,18 +15,22 @@ const DEFAULT_CONFIG: DeckConfig = {
   agencyTrack: 'aim',
   reviewPortUrl: '',
   customTagline:
-    'Building 3D-printed modular robotic arms, RepRap-class DIY 3D printers, and the LayerLlama Review Port — equipping Indian labs and Atal Tinkering Labs with repairable maker kits.',
+    'A hands-on 3D printing learning platform (1.7k+ active users) expanding into modular robotic arms, RepRap DIY 3D printers, and repairable maker kits for Indian labs and ATLs.',
+  instagramHandle: APPLICANT.instagramHandle,
+  activeUsersLabel: APPLICANT.activeLearners,
+  topReels: DEFAULT_REELS,
 };
 
 const NAV_ITEMS: { id: ActiveView; label: string }[] = [
   { id: 'deck', label: 'Deck' },
   { id: 'all', label: 'All Slides' },
+  { id: 'poster', label: 'Poster' },
   { id: 'review', label: 'Review Port' },
   { id: 'summary', label: 'Form Summary' },
 ];
 
 export default function App() {
-  const [activeView, setActiveView] = useState<ActiveView>('deck');
+  const [activeView, setActiveView] = useState<ActiveView>('poster');
   const [currentSlide, setCurrentSlide] = useState<number>(0);
   const [isPresenting, setIsPresenting] = useState<boolean>(false);
 
@@ -295,7 +300,7 @@ export default function App() {
 
               <div className="text-xs font-mono text-ink-muted tabular-nums">
                 <span className="text-teal-ink font-semibold">{activeMeta.number}</span>
-                <span> / 10</span>
+                <span> / {SLIDE_META.length}</span>
                 <span aria-hidden="true"> · </span>
                 <span className="text-ink font-sans font-medium">{activeMeta.shortTitle}</span>
               </div>
@@ -315,7 +320,7 @@ export default function App() {
             {/* Slide Chapter Navigation Rail */}
             <div
               aria-label="Slide index"
-              className="grid grid-cols-2 sm:grid-cols-5 lg:grid-cols-10 gap-2"
+              className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 xl:grid-cols-11 gap-2"
             >
               {SLIDE_META.map((slide) => {
                 const isActive = slide.index === currentSlide;
@@ -351,7 +356,7 @@ export default function App() {
               <div className="space-y-1.5">
                 <p className="text-xs font-mono text-lime-text font-medium">Full Deck Preview</p>
                 <h1 className="font-display text-3xl font-bold tracking-tight text-teal-ink">
-                  All 10 Slides — IISF 2026 Robotics Track
+                  All {SLIDE_META.length} Slides — IISF 2026 Robotics Track
                 </h1>
               </div>
               <p className="text-xs text-ink-muted font-mono">
@@ -372,6 +377,8 @@ export default function App() {
             </div>
           </div>
         )}
+
+        {activeView === 'poster' && <PosterView config={config} />}
 
         {activeView === 'review' && (
           <ReviewPortView
@@ -400,7 +407,7 @@ export default function App() {
               <span>{EVENT_INFO.venue}</span>
             </div>
             <div className="font-mono text-[11px]">
-              Use ← / → keys in Deck view · Print PDF saves all 10 slides
+              Use ← / → keys in Deck view · Print PDF saves all {SLIDE_META.length} slides
             </div>
           </div>
         </footer>
